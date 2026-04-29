@@ -59,7 +59,16 @@ stages:
         echo "$(VM_SSH_PRIVATE_KEY)" | base64 -d > ~/.ssh/epicbook_key
         chmod 600 ~/.ssh/epicbook_key
         echo "$(VM_KNOWN_HOST)" >> ~/.ssh/known_hosts
-      displayName: Setup SSH key
+        echo "--- Key file type ---"
+        file ~/.ssh/epicbook_key
+        echo "--- First line of key ---"
+        head -1 ~/.ssh/epicbook_key
+        echo "--- Last line of key ---"
+        tail -1 ~/.ssh/epicbook_key
+        echo "--- Line count ---"
+        wc -l ~/.ssh/epicbook_key
+      displayName: Setup and debug SSH key
+
     - script: |
         ssh -i ~/.ssh/epicbook_key \
             -o StrictHostKeyChecking=no \
